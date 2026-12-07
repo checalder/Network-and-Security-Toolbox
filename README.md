@@ -1,6 +1,8 @@
 # Network and Security Toolbox
 
-A collection of small Python projects and course exercises for learning about network programming and security concepts. The examples are independent scripts, not a single installed application or production-ready security toolkit.
+A collection of small Python projects and for learning about and implementing various network and security concepts. The examples are independent scripts, not a single installed application.
+
+don't forget the readmes which explain each one.
 
 ## What's inside
 
