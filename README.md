@@ -11,26 +11,3 @@ A collection of small Python projects and course exercises for learning about ne
 | [Web scan report](week_05_web_report.py) | Sorts fictional web security findings by severity and prints suggested remediations; it does not scan a website. |
 | [Service check](week_07_service_check.py) | Opens a temporary TCP service on the local loopback interface and reads its demo banner. It does not scan other hosts. |
 | [RSA/AES messaging server](RSA_AES%20Envelope%20Encryption%20Messaging%20Server/readme) | A local client/server exercise demonstrating envelope encryption: AES-CFB encrypts each message, and RSA-OAEP protects the per-message AES key. |
-
-Run commands from the repository root unless noted:
-
-```bash
-python Authentication/week_03_authentication.py
-python week_04_file_integrity.py
-python week_05_web_report.py
-python week_07_service_check.py
-```
-
-The authentication exercise prompts for a lab password and a one-time code. Its code is printed to the terminal for demonstration.
-
-```bash
-cd "RSA_AES Envelope Encryption Messaging Server"
-python server.py
-```
-
-```bash
-cd "RSA_AES Envelope Encryption Messaging Server"
-python client.py
-```
-
-The client prompts for messages and sends them to the server on `localhost:65432`. To create a matching RSA key pair for the exercise, run `python "generate rsa keys.py"` in that directory before starting either program. The key-generation script writes an unencrypted private key to `private_key.pem` and replaces any existing key files.
