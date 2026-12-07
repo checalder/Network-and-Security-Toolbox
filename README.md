@@ -12,18 +12,6 @@ A collection of small Python projects and course exercises for learning about ne
 | [Service check](week_07_service_check.py) | Opens a temporary TCP service on the local loopback interface and reads its demo banner. It does not scan other hosts. |
 | [RSA/AES messaging server](RSA_AES%20Envelope%20Encryption%20Messaging%20Server/readme) | A local client/server exercise demonstrating envelope encryption: AES-CFB encrypts each message, and RSA-OAEP protects the per-message AES key. |
 
-## Requirements
-
-Use Python 3. Install the packages needed by the examples:
-
-```bash
-python -m pip install bcrypt pyotp cryptography
-```
-
-The authentication script uses `bcrypt` and `pyotp`; the messaging project uses `cryptography`. The other scripts use only the Python standard library.
-
-## Run the examples
-
 Run commands from the repository root unless noted:
 
 ```bash
