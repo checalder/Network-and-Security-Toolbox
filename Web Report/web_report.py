@@ -1,15 +1,21 @@
-# Review a small sample of the kinds of findings in a web scan report.
-# These are fictional findings for a lab application.
-findings = [
-    ("High", "SQL injection", "/search", "Use parameterized queries."),
-    ("High", "Cross-site scripting", "/comments", "Escape output for its HTML context."),
-    ("Low", "Missing anti-framing header", "/", "Set a Content-Security-Policy frame-ancestors directive."),
-]
+import socket
 
-# Print higher-priority findings first so they can be reviewed and fixed.
-priority = {"High": 0, "Medium": 1, "Low": 2}
-for severity, issue, path, fix in sorted(findings, key=lambda finding: priority[finding[0]]):
-    print(f"{severity}: {issue} at {path}")
-    print(f"Suggested fix: {fix}\n")
+import nmap
 
-print(f"Findings to review: {len(findings)}")
+
+# Start one TCP listener on localhost. Port 0 asks the OS for a free port.
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+    listener.bind(("127.0.0.1", 0))
+    listener.listen()
+    host, port = listener.getsockname()
+
+    # Ask Nmap to check only the port opened by this script.
+    # A TCP connect scan uses a normal connection to check whether it is open.
+    scanner = nmap.PortScanner()
+    scanner.scan(host, str(port), arguments="-sT -Pn -n")
+
+    if host not in scanner.all_hosts() or not scanner[host].has_tcp(port):
+        raise SystemExit("Nmap returned no result for the demo port.")
+
+    state = scanner[host]["tcp"][port]["state"]
+    print(f"{host}:{port}/tcp is {state}")
