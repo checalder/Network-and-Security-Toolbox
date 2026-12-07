@@ -50,7 +50,3 @@ python client.py
 ```
 
 The client prompts for messages and sends them to the server on `localhost:65432`. To create a matching RSA key pair for the exercise, run `python "generate rsa keys.py"` in that directory before starting either program. The key-generation script writes an unencrypted private key to `private_key.pem` and replaces any existing key files.
-
-## Security note
-
-These are learning examples, not hardened tools. Do not use them to protect real credentials, messages, or systems. In particular, the messaging demo uses unauthenticated AES-CFB and Python `pickle` over a socket; never unpickle data from an untrusted source. Keep private keys secret, protect them at rest, and do not commit them. Any private key already included in this repository should be treated as exposed and must not be used for real data.
