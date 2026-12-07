@@ -23,10 +23,6 @@ python week_07_service_check.py
 
 The authentication exercise prompts for a lab password and a one-time code. Its code is printed to the terminal for demonstration.
 
-### Run the messaging demo
-
-Open a terminal in the project directory and start the server, then run the client in a second terminal:
-
 ```bash
 cd "RSA_AES Envelope Encryption Messaging Server"
 python server.py
