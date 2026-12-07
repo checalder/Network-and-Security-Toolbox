@@ -1,0 +1,9 @@
+run "generate rsa keys.py" to create your private and public key pems
+run "server.py" to get the server up and running, waiting for connections to its socket
+run "client.py" and you will be prompted to input messages
+
+this project demonstrates the use of the cryptography library, pickle, socket and os python standard libraries
+
+the basic architecture is such that a message will be encrypted in the client script using AES-CFB, where the aes key and an initialization vectore for oaep padding is made (line 25). the message is then encrypted using aes encryption combined with the iv, masking and hashing functions (padding) to create your cipher text
+
+this is then encrypted using your private and public keys from rsa and decrypted on the server side for each message
