@@ -1,0 +1,3 @@
+- Uses `socket` to start a temporary TCP service on `127.0.0.1`. The operating system picks a free port.
+- Connects to that service as a client and reads the short message the service sends.
+- Prints the open port and the service message, then closes the sockets.

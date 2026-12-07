@@ -1,0 +1,3 @@
+- Defines a short list of fictional web security findings with a severity, an affected path, and a suggested fix.
+- Sorts the findings by severity and prints each one with its suggested fix.
+- Prints the total number of findings to review. The demo runs offline.

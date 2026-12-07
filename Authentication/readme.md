@@ -1,0 +1,3 @@
+- Prompts for a lab password and uses `bcrypt` to create a salted hash in memory.
+- Prompts for the password again and checks it against the stored hash.
+- Uses `pyotp` to generate and display a time-based one-time code for the demo. Access is granted if the entered code is valid.

@@ -1,0 +1,3 @@
+- Stores sample file contents in memory and uses `hashlib` to record a SHA-256 hash for each file.
+- Simulates editing one file, deleting another, and adding a new one.
+- Compares the current filenames and hashes with the original snapshot and prints which files were added, deleted, modified, or unchanged.
